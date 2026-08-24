@@ -5,4 +5,4 @@
 - [x] Create a large local waveform renderer with parameter controls, formulas, displays, presets, and beginner explanations.
 - [x] Separate signal-generation mathematics from browser rendering and add automated tests.
 - [x] Add Linux/Windows launchers, configurable localhost hosting, documentation, and clearly labeled educational scope.
-- [ ] Validate the app, create a private GitHub repository, and push the completed project.
+- [x] Validate the app, create a private GitHub repository, and push the completed project.
