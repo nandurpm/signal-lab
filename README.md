@@ -38,3 +38,9 @@ Tests cover waveform formulas, parameter validation, sampling, aliasing, first-o
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://signal-lab.onrender.com](https://signal-lab.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://signal-lab.onrender.com -->
