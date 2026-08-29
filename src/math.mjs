@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: math.mjs
+ * PURPOSE: Provides the signal-generation, sampling, transformation, and measurement calculations used by Signal Visualization Lab.
+ * ============================================================
+ */
+
 export const WAVEFORMS=["sine","square","triangle","sawtooth","PWM","AM","FM"];
 export const DEFAULTS={waveform:"sine",amplitude:1,frequency:2,phase:0,duty:.5,samplingFrequency:16,modulationIndex:.5,carrierFrequency:8,signalFrequency:1,cutoffFrequency:3,filter:"none"};
 export function validateParams(input={}){const p={...DEFAULTS,...input};const finite=(name,min,max)=>{const value=Number(p[name]);if(!Number.isFinite(value)||value<min||value>max)throw new Error(`${name} must be between ${min} and ${max}.`);p[name]=value};if(!WAVEFORMS.includes(p.waveform))throw new Error("Unknown waveform.");finite("amplitude",0,10);finite("frequency",.01,1000);finite("phase",-360,360);finite("duty",.01,.99);finite("samplingFrequency",.1,100000);finite("modulationIndex",0,10);finite("carrierFrequency",.01,10000);finite("signalFrequency",.01,10000);finite("cutoffFrequency",.01,10000);if(!["none","low-pass","high-pass"].includes(p.filter))throw new Error("Unknown filter.");return p;}

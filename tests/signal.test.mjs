@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: signal.test.mjs
+ * PURPOSE: Exercises Signal Visualization Lab's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";import test from "node:test";import { aliasFrequency,applyFilter,generate,highPass,lowPass,sample,validateParams,waveformAt } from "../src/math.mjs";import { reportHtml } from "../src/report.mjs";
 test('generates waveform formulas at defined points',()=>{assert.equal(waveformAt(0,{waveform:'sine',amplitude:2,frequency:1,phase:0}),0);assert.equal(waveformAt(.25,{waveform:'square',amplitude:3,frequency:1}),3);assert.equal(waveformAt(0,{waveform:'PWM',amplitude:1,frequency:1,duty:.4}),1);assert.ok(Math.abs(waveformAt(0,{waveform:'triangle',amplitude:1,frequency:1}))<1e-12)});
 test('validates signal parameters and generates data',()=>{assert.throws(()=>validateParams({duty:1}),/duty/);assert.throws(()=>validateParams({waveform:'noise'}),/Unknown/);assert.equal(generate({waveform:'sawtooth'},1,5).length,5)});

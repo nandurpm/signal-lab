@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+/*
+ * ============================================================
+ * FILE: cli.mjs
+ * PURPOSE: Implements Signal Visualization Lab's command-line interface and coordinates validation, persistence, report generation, and local serving.
+ * ============================================================
+ */
+
 import { createReadStream,existsSync } from "node:fs";import { stat } from "node:fs/promises";import { createServer } from "node:http";import { basename,resolve } from "node:path";import { DEFAULTS,aliasFrequency,formula,generate } from "./math.mjs";import { writeReport } from "./report.mjs";
 const usage=`Signal Visualization Lab — local educational waveforms\n\nUsage:\n  signal-lab sample [--waveform sine] [--frequency 2] [--sampling-frequency 16]\n  signal-lab demo [--out reports/demo]\n  signal-lab serve <report-directory> [--port 4065]`;
 function parse(args){const values=new Map(),positional=[];for(let i=0;i<args.length;i+=1){const token=args[i];if(!token.startsWith('--')){positional.push(token);continue}const[key,inline]=token.split('=',2);values.set(key,inline??args[++i])}return{values,positional}}const get=(input,key,fallback)=>input.values.get(key)??fallback;const print=value=>process.stdout.write(`${JSON.stringify(value,null,2)}\n`);
